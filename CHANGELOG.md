@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.8 - 2026-12-03
+
+- ci(release): push the release commit and tag atomically; count only tags main contains (#33) (42957b9)
+- ci: a contract:breaking pull request on 1.x needs the major label (Velisa ADR-031 section 5) (#32) (313b5f2)
+- ci: release gate leaves contract:* labels out of the count (#31) (89a25e9)
+
 ## 0.2.7 - 2026-11-20
 
 - fix: accept ffmpeg-skill 4.x (>=2.0.0 <5.0.0) (#30) (25bfcae)
