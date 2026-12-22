@@ -1579,7 +1579,9 @@ class RfdetrTests(TmpCase):
         self.assertEqual(set(c["engines"]["optional"]), {"transnetv2", "ppocrv6", "rfdetr"})
         # model files are not Skills: doctor reports them, optional, with the commands to get them (ADR-009)
         self.assertEqual([d["skill_id"] for d in c["dependencies"]], ["ffmpeg-skill"])
-        checks = doctor()["checks"]
+        checks = doctor(models_dir=self.tmp)["checks"]          # an empty directory, whatever DETECTION_MODELS_DIR says
+        for name in ("ppocrv6_models", "rfdetr_model"):         # the commands write to $DETECTION_MODELS_DIR, not to --models-dir
+            self.assertIn("when you use --models-dir, set it to that same directory first", checks[name]["install"])
         self.assertTrue(checks["ppocrv6_models"]["optional"] and checks["ppocrv6_models"]["download"])
         self.assertTrue(checks["rfdetr_model"]["optional"] and checks["rfdetr_model"]["export"])
         self.assertIn("Apache-2.0", checks["ppocrv6_models"]["install"])

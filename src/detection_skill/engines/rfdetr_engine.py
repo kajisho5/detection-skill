@@ -52,7 +52,8 @@ EXPORT = (
 SOURCE = ("optional (detection objects --engine rfdetr): RF-DETR Small or Medium (code and weights Apache-2.0, "
           "https://github.com/roboflow/rf-detr) has no published ONNX file; export it once with the rfdetr package, in any "
           "environment (the export needs PyTorch, this skill does not), and save it as rfdetr-small.onnx or "
-          f"rfdetr-medium.onnx in the models directory (${ENV_MODELS_DIR}): " + " && ".join(EXPORT) +
+          f"rfdetr-medium.onnx in the models directory (${ENV_MODELS_DIR}, which the commands copy into: when you use "
+          "--models-dir, set it to that same directory first): " + " && ".join(EXPORT) +
           " (RFDETRMedium writes rfdetr-medium.onnx); the default object engine (YOLOX) needs none of it")
 
 
