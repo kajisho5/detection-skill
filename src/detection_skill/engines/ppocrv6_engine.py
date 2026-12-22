@@ -63,7 +63,8 @@ DOWNLOAD = (
 SOURCE = ("optional (detection text --engine ppocrv6): PP-OCRv6 medium (Apache-2.0), the official ONNX exports from "
           f"{_HF}/PP-OCRv6_medium_det_onnx and {_HF}/PP-OCRv6_medium_rec_onnx, saved as PP-OCRv6_medium_det.onnx, "
           f"PP-OCRv6_medium_rec.onnx and PP-OCRv6_medium_rec.yml (the recognizer's inference.yml) in the models directory "
-          f"(${ENV_MODELS_DIR}): " + " && ".join(DOWNLOAD) + "; the default text engine (tesseract) needs none of them")
+          f"(${ENV_MODELS_DIR}, which the commands download into: when you use --models-dir, set it to that same directory "
+          "first): " + " && ".join(DOWNLOAD) + "; the default text engine (tesseract) needs none of them")
 
 
 # ---- pieces that need no numpy (unit-tested everywhere) ------------------------------------------
